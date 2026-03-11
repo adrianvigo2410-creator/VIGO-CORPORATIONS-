@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vigo Corporations — Pisos Vinílicos y Techos Acústicos</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    body { padding-top: 69px; }
+
+    /* HERO */
+    .hero { position:relative; height:88vh; min-height:560px; display:flex; align-items:flex-end; overflow:hidden; }
+    .hero-bg { position:absolute; inset:0; background:url('cover_photo.jpg') center/cover no-repeat; }
+    .hero-overlay { position:absolute; inset:0; background:linear-gradient(to right,rgba(27,58,107,.92) 45%,rgba(27,58,107,.45) 75%,transparent); }
+    .hero-content { position:relative; z-index:2; padding:0 56px 72px; max-width:620px; }
+    .hero-deco { display:flex; align-items:center; gap:10px; margin-bottom:20px; }
+    .hero-deco-orange { width:28px; height:3px; background:#E8893A; }
+    .hero-deco-blue   { width:48px; height:3px; background:#3A7EC8; }
+    .hero-deco-text { font-family:'Barlow Condensed',sans-serif; font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:#E8893A; }
+    .hero h1 { font-family:'Barlow Condensed',sans-serif; font-size:clamp(46px,6vw,74px); font-weight:800; color:#fff; line-height:.95; letter-spacing:-.01em; margin-bottom:20px; }
+    .hero h1 span { color:#3A7EC8; }
+    .hero-sub { font-size:15px; font-weight:300; color:rgba(255,255,255,.75); line-height:1.75; margin-bottom:32px; max-width:440px; }
+    .hero-btns { display:flex; gap:12px; flex-wrap:wrap; }
+
+    /* PRODUCT LINES */
+    .lines { display:grid; grid-template-columns:1fr 1fr; }
+    .line-card { position:relative; overflow:hidden; min-height:500px; display:flex; align-items:flex-end; }
+    .line-card img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .6s; }
+    .line-card:hover img { transform:scale(1.05); }
+    .line-card-ov { position:absolute; inset:0; }
+    .line-card-ov-1 { background:linear-gradient(to top,rgba(27,58,107,.93) 0%,rgba(27,58,107,.15) 65%,transparent); }
+    .line-card-ov-2 { background:linear-gradient(to top,rgba(27,58,107,.93) 0%,rgba(27,58,107,.15) 65%,transparent); }
+    .line-content { position:relative; z-index:2; padding:36px 40px; width:100%; }
+    .line-cat { font-family:'Barlow Condensed',sans-serif; font-size:10px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#E8893A; margin-bottom:6px; }
+    .line-name { font-family:'Barlow Condensed',sans-serif; font-size:clamp(24px,2.8vw,36px); font-weight:800; color:#fff; line-height:1.05; margin-bottom:10px; }
+    .line-desc { font-size:13px; color:rgba(255,255,255,.7); line-height:1.65; margin-bottom:20px; max-width:340px; }
+    .line-tags { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:22px; }
+    .line-tag-item { font-family:'Barlow Condensed',sans-serif; font-size:11px; font-weight:600; letter-spacing:.06em; color:rgba(255,255,255,.55); text-transform:uppercase; }
+    .line-tag-item::before { content:'✓ '; color:#E8893A; }
+
+    /* ABOUT SPLIT */
+    .about-split { display:grid; grid-template-columns:1fr 1fr; }
+    .about-img { position:relative; overflow:hidden; min-height:480px; }
+    .about-img img { width:100%; height:100%; object-fit:cover; display:block; }
+    .about-badge { position:absolute; bottom:24px; right:24px; background:#F5C800; padding:18px 22px; text-align:center; }
+    .about-badge strong { display:block; font-family:'Barlow Condensed',sans-serif; font-size:34px; font-weight:800; color:#1B3A6B; line-height:1; }
+    .about-badge span   { font-size:10px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#1B3A6B; }
+    .about-text { background:#F7F8FA; padding:64px 56px; display:flex; flex-direction:column; justify-content:center; }
+    .certs { display:flex; gap:8px; margin-top:24px; flex-wrap:wrap; }
+    .cert-pill { border:1.5px solid #3A7EC8; padding:6px 14px; font-family:'Barlow Condensed',sans-serif; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#3A7EC8; }
+
+    /* APPS */
+    .apps-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:4px; }
+    .app-tile { position:relative; overflow:hidden; aspect-ratio:3/4; }
+    .app-tile img { width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+    .app-tile:hover img { transform:scale(1.07); }
+    .app-label { position:absolute; bottom:0; left:0; right:0; padding:32px 16px 16px; background:linear-gradient(to top,rgba(27,58,107,.88),transparent); font-family:'Barlow Condensed',sans-serif; font-size:17px; font-weight:700; color:#fff; }
+
+    /* CTA STRIP */
+    .cta-strip { background:#3A7EC8; padding:56px 48px; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+    .cta-strip h2 { font-family:'Barlow Condensed',sans-serif; font-size:clamp(22px,3vw,36px); font-weight:800; color:#fff; line-height:1.1; }
+    .cta-strip p  { font-size:14px; color:rgba(255,255,255,.75); margin-top:6px; }
+
+    /* CONTACT BAR */
+    .contact-bar { background:#1B3A6B; padding:28px 48px; display:flex; gap:40px; flex-wrap:wrap; align-items:center; }
+    .ci { display:flex; align-items:center; gap:12px; }
+    .ci-icon { width:36px; height:36px; background:rgba(58,126,200,.2); border:1px solid rgba(58,126,200,.4); display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0; }
+    .ci strong { display:block; font-family:'Barlow Condensed',sans-serif; font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#E8893A; }
+    .ci span { font-size:13px; color:rgba(255,255,255,.75); }
+  </style>
+</head>
+<body>
+<script src="nav.js"></script>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-deco"><div class="hero-deco-orange"></div><div class="hero-deco-blue"></div><span class="hero-deco-text">Lima, Perú · FloorScore · SGS</span></div>
+    <h1>Pisos y techos<br/>para <span>espacios</span><br/>profesionales.</h1>
+    <p class="hero-sub">Revestimientos vinílicos comerciales y techos acústicos certificados para salud, educación, industria y espacios públicos.</p>
+    <div class="hero-btns">
+      <a href="catalogo.html" class="btn-blue">Ver Catálogos →</a>
+      <a href="contacto.html" class="btn-outline" style="color:#fff;border-color:rgba(255,255,255,.5)">Solicitar Cotización</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stat-strip">
+  <div class="stat-item"><div class="stat-value">20<span style="font-size:22px">+</span></div><div class="stat-label">Colecciones</div></div>
+  <div class="stat-item"><div class="stat-value">500<span style="font-size:22px">+</span></div><div class="stat-label">Colores</div></div>
+  <div class="stat-item"><div class="stat-value">100<span style="font-size:22px">%</span></div><div class="stat-label">Reciclable</div></div>
+  <div class="stat-item"><div class="stat-value">A<span style="font-size:22px">+</span></div><div class="stat-label">Calidad de Aire</div></div>
+</div>
+
+<!-- 2 PRODUCT LINES -->
+<div class="lines">
+  <div class="line-card">
+    <img src="ushine_L.jpg" alt="Pisos Vinílicos"/>
+    <div class="line-card-ov line-card-ov-1"></div>
+    <div class="line-content">
+      <div class="line-cat">Línea 1 · Pisos</div>
+      <div class="line-name">Revestimientos<br/>Vinílicos Comerciales</div>
+      <p class="line-desc">7 colecciones homogéneas + serie ESD SHIELD. Más de 500 colores. Certificación FloorScore y SGS.</p>
+      <div class="line-tags">
+        <span class="line-tag-item">U-SHINE · PREMIUM · MARIA</span>
+        <span class="line-tag-item">ESD SHIELD 200/500/600/800</span>
+      </div>
+      <a href="catalogo.html#pisos" class="btn-blue" style="font-size:11px;padding:10px 20px">Ver colecciones →</a>
+    </div>
+  </div>
+  <div class="line-card">
+    <img src="acoustic_suspension.jpg" alt="Techos Acústicos"/>
+    <div class="line-card-ov line-card-ov-2"></div>
+    <div class="line-content">
+      <div class="line-cat">Línea 2 · ACO CEILINGS</div>
+      <div class="line-name">Techos Acústicos<br/>Profesionales</div>
+      <p class="line-desc">Fibra de vidrio, lana de roca, lana mineral y sistemas suspendidos. NRC ≥ 0.85, Clase de fuego A.</p>
+      <div class="line-tags">
+        <span class="line-tag-item">Fibra de Vidrio · Lana Mineral</span>
+        <span class="line-tag-item">Nubes Acústicas · Baffles</span>
+      </div>
+      <a href="catalogo.html#techos" class="btn-orange" style="font-size:11px;padding:10px 20px">Ver sistemas →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="about-split">
+  <div class="about-img">
+    <img src="empresa.jpg" alt="Vigo Corporations"/>
+    <div class="about-badge"><strong>15+</strong><span>Años de experiencia</span></div>
+  </div>
+  <div class="about-text">
+    <div class="section-label">
+      <div class="section-label-line-orange"></div>
+      <div class="section-label-line-blue"></div>
+      <span class="section-label-text">Sobre Nosotros</span>
+    </div>
+    <h2 class="section-title" style="margin-top:8px">Líderes en <span class="accent">revestimientos</span> profesionales</h2>
+    <p class="section-sub">Somos especialistas en pisos vinílicos y techos acústicos para uso comercial e industrial. Productos certificados internacionalmente con cadena de suministro completa y capacidad OEM. Perseverancia, honestidad e ingenio en cada proyecto.</p>
+    <div class="certs">
+      <div class="cert-pill">🏆 FloorScore</div>
+      <div class="cert-pill">✅ SGS</div>
+      <div class="cert-pill">🌿 Reciclable</div>
+      <div class="cert-pill">🔬 RoHS</div>
+    </div>
+    <div style="margin-top:28px"><a href="nosotros.html" class="btn-blue">Conocer más →</a></div>
+  </div>
+</div>
+
+<!-- APPLICATIONS -->
+<div class="section section-gray">
+  <div class="text-center mb-48">
+    <div class="section-label" style="justify-content:center">
+      <div class="section-label-line-orange"></div>
+      <div class="section-label-line-blue"></div>
+      <span class="section-label-text">Áreas de Aplicación</span>
+    </div>
+    <h2 class="section-title" style="margin-top:8px">Para cada <span class="accent">entorno</span></h2>
+    <p class="section-sub" style="margin:10px auto 0;text-align:center">Pisos y techos diseñados para los más altos estándares en cada sector.</p>
+  </div>
+  <div class="apps-grid">
+    <div class="app-tile"><img src="app_Salud.jpg" alt="Salud"/><div class="app-label">Salud</div></div>
+    <div class="app-tile"><img src="app_Educacion.jpg" alt="Educación"/><div class="app-label">Educación</div></div>
+    <div class="app-tile"><img src="app_Oficina.jpg" alt="Oficina"/><div class="app-label">Oficina</div></div>
+    <div class="app-tile"><img src="app_Espacios_Publicos.jpg" alt="Espacios Públicos"/><div class="app-label">Espacios Públicos</div></div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-strip">
+  <div><h2>¿Tienes un proyecto en mente?</h2><p>Contáctanos y un especialista te asesorará sin costo.</p></div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap">
+    <a href="catalogo.html" class="btn-dark">Ver Catálogos</a>
+    <a href="contacto.html" class="btn-dark" style="background:#E8893A">Solicitar Cotización →</a>
+  </div>
+</div>
+
+<!-- CONTACT BAR -->
+<div class="contact-bar">
+  <div class="ci"><div class="ci-icon">📍</div><div><strong>Dirección</strong><span>Jr. General Recavarren 1300, Lima – Perú</span></div></div>
+  <div class="ci"><div class="ci-icon">📧</div><div><strong>Email</strong><span>adrianvigo2410@gmail.com</span></div></div>
+  <div class="ci"><div class="ci-icon">📞</div><div><strong>Teléfono</strong><span>+51 951 582 523</span></div></div>
+</div>
+</body>
+</html>
